@@ -1,0 +1,822 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* 确保页面至少占满整个视口高度 */
+    background-image: url('images/global-bg.jpg'); /* 设置全局背景图片 */
+    background-size: cover; /* 使背景图片覆盖整个页面 */
+    background-position: center; /* 居中显示背景图片 */
+    background-repeat: no-repeat; /* 防止背景图片重复 */
+    background-attachment: fixed; /* 背景图片固定 */
+    overflow: hidden; /* 禁止页面滚动 */
+}
+
+.openup
+{
+width: 100%;
+height: 100%;
+object-fit: cover;
+position: relative,fixed;
+}
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.start-screen h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.start-screen button {
+    padding: 12px 24px; /* 调整内边距以适应文本 */
+    font-size: 18px; /* 增大字体以适应文本 */
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.start-screen button:hover {
+    background-color: #555;
+}
+
+.container {
+    display: flex;
+    justify-content: center; /* 确保容器居中 */
+    width: 100%;
+    max-width: 1200px;
+    flex-direction: column;
+    flex-grow: 1; /* 使容器占据剩余空间 */
+    background-color: rgba(255, 255, 255, 0.8); /* 半透明背景以确保内容可读 */
+    border-radius: 10px;
+}
+
+.section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: -10px auto; /* 确保每个section在容器中居中 */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 90%; /* 调整宽度以确保居中 */
+    max-width: 1200px; /* 增加最大宽度 */
+    min-height: 600px; /* 增加最小高度 */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 垂直居中内容 */
+    align-items: center; /* 水平居中内容 */
+    text-align: center; /* 文本居中 */
+}
+
+.section h2, .section p {
+    font-weight: bold; /* 加粗文本 */
+}
+
+#pomodoroSection {
+    background-image: url('images/pomodoro-bg.jpg');
+    background-size: cover; /* 使背景图片覆盖整个区域 */
+    background-position: center; /* 居中显示背景图片 */
+    background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+
+#taskListSection {
+    background-image: url('images/tasklist-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#petStatusSection {
+    background-image: url('images/petstatus-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#userInfoSection {
+    background-image: url('images/userinfo-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.timer {
+    font-size: 48px;
+    margin: 5px 0 20px 0; /* 增加上方的边距 */
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: rgba(255, 255, 255, 0.9); /* 浅白色背景 */
+    padding: 10px 0;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* 增加蒙版效果 */
+}
+
+.bottom-nav button {
+    background-color: transparent; /* 透明背景 */
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.bottom-nav button img {
+    width: 30px; /* 设置图标宽度 */
+    height: 30px; /* 设置图标高 */
+}
+
+.bottom-nav button:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* 浅色悬停效果 */
+}
+
+.active {
+    background-color: pink; /* 设置当前活动按钮的背景色为粉 */
+}
+
+#timerCanvas {
+    margin: 20px auto; /* 确保canvas在容中居中 */
+    display: block; /* 将canvas设置为块级元素 */
+}
+
+.settings-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: transparent; /* 设置背景为透明 */
+    border: none;
+    transition: background-color 0.3s;
+    z-index: 1000;
+}
+
+.settings-button img {
+    width: 32px; /* 设置图标宽度 */
+    height: 32px; /* 设置图标高度 */
+}
+
+.settings-button:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* 悬停时的浅色效果 */
+}
+
+.settings-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.settings-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    text-align: left; /* 设置文本左对齐 */
+    background-image: url('images/seetingbackground-image.jpg'); /* 设置背景图片 */
+    background-size: cover; /* 使图片覆盖整个窗口 */
+    background-position: center; /* 居中显示背景图片 */
+    background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#imageContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 50%;
+    z-index: 1; /* 确保图片在圆环上层 */
+}
+
+#rotatingImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#timerCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0; /* 确保圆环在图片下层 */
+    margin: 20px auto;
+    display: block;
+}
+
+.circle-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+}
+
+.change-pets
+{
+	background-image: url('images/shopbackground-image.jpg'); /* 设置背景图片 */
+	background-size: cover; /* 使背景图片覆盖整个窗口 */
+	background-position: center; /* 居中显示背景图片 */
+	background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+.shop-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+    width: 300px; /* 设置固定宽度 */
+    padding: 20px; /* 增加内边距 */
+    border-radius: 10px; /* 添加圆角 */
+    background-image: url('images/shopbackground-image.jpg'); /* 设置背景图片 */
+    background-size: cover; /* 使背景图片覆盖整个窗口 */
+    background-position: center; /* 居中显示背景图片 */
+    background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+
+.shop-content {
+    text-align: center; /* 确保整个商城内容居中 */
+}
+
+.shop-item {
+    display: flex;
+    justify-content: center; /* 水平居中整个项目 */
+    align-items: center; /* 垂直居中 */
+    margin-bottom: 20px; /* 增加下方间距 */
+}
+
+.shop-item img {
+    width: 150px; /* 固定宽度 */
+    height: auto; /* 保持纵横比 */
+    border-radius: 10px; /* 可选：为图片添加圆角 */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* 可选：为图片添加阴影 */
+    margin-right: 20px; /* 图片与信息之间的间距 */
+}
+
+.shop-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 改为居中对齐 */
+}
+
+.shop-info span {
+    margin-bottom: 10px; /* 增加文字与按钮之间的间距 */
+    font-size: 16px;
+    color: #333;
+}
+
+.shop-info button {
+    padding: 10px 20px;
+    font-size: 14px; /* 调整字体大小 */
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    width: auto; /* 设置宽度为自动 */
+    margin-top: 10px; /* 增加与文字之间的距 */
+}
+
+.shop-info button:hover {
+    background-color: #555;
+}
+
+.task-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+    width: 80%; /* 拉长宽度 */
+    max-width: 800px; /* 设置最大宽度 */
+    padding: 20px;
+    border-radius: 10px;
+    background-image: url('images/tist-background-image.jpg'); /* 设置背景图片 */
+    background-size: cover; /* 使背景图片覆盖整个窗口 */
+    background-position: center; /* 居中显示背景图片 */
+    background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+
+.task-content {
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%; /* 使用100%宽度以适应父容器 */
+    position: relative;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.8); /* 半透明背景以确保内容可读 */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+/* 设置任务列表的样式，限制其高度并允许滚动 */
+.task-list {
+    max-height: 400px; /* 设置最大高度，例如400px，可根据屏幕大小调整 */
+    overflow-y: auto; /* 如果任务列表超出最大高度，则显示滚动条 */
+    margin-top: 20px;
+}
+
+.task-list .task {
+    margin-bottom: 10px; /* 每个任务之间的间距 */
+    padding: 10px;
+    background-color: #f9f9f9;
+	background-image: url('images/task-bg.jpg');;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	background-size: cover; /* 使背景图片覆盖整个窗口 */
+	background-position: center; /* 居中显示背景图片 */
+	background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+
+.task-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+.task-content label {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left; /* 左对齐标签 */
+    width: 80%;
+    margin: 10px auto; /* 居中 */
+}
+
+.task-content input {
+    padding: 10px;
+    font-size: 16px;
+    width: 80%;
+    margin: 5px auto 15px auto; /* 增加上下边距 */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.task-content button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    width: auto; /* 设置宽度为自动 */
+    margin-top: 10px;
+}
+
+.task-content button:hover {
+    background-color: #555;
+}
+
+.task-modal .close-button {
+    position: absolute;
+    top: 5px; /* 将按钮更靠上 */
+    right: 10px;
+    padding: 5px 10px; /* 调整内边距 */
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    width: auto; /* 设置宽度为自动 */
+    text-align: center; /* 确保文本居中 */
+}
+
+.task-modal .close-button:hover {
+    background-color: #555;
+}
+
+.settings-item {
+    margin-bottom: 15px;
+}
+
+.settings-item label,
+.settings-item input,
+.settings-item button {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.settings-item input {
+    padding: 5px;
+    font-size: 16px;
+}
+
+.settings-item button {
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.settings-item button:hover {
+    background-color: #555;
+}
+
+.section button {
+    background-color: transparent; /* 透明背景 */
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.3s;
+}
+
+.section button img {
+    width: 40px; /* 设置图标宽度 */
+    height: 40px; /* 设置图标高度 */
+}
+
+#taskListSection button img {
+    width: auto;
+    height: 60px;
+    max-width: 100%;
+}
+
+.section button:hover {
+    transform: scale(1.1); /* 悬停时放大效果 */
+}
+
+#taskListSection .task button img {
+    width: auto;
+    height: 40px;
+    max-width: 100%;
+}
+
+#petStatusSection button img {
+    width: auto;
+    height: 40px;
+    max-width: 100%;
+}
+
+.task {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.task-info {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.task-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.task-buttons button {
+    margin: 0 5px;
+}
+
+.add-task-button {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0; /* 加上下边距 */
+}
+
+.bubble {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 3000;
+    opacity: 0; /* 初始透明度为0 */
+    transition: opacity 1s; /* 添加渐变效果 */
+}
+
+.login-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+    width: 90%; /* 使用百分比宽度以适应不同屏幕 */
+    max-width: 700px; /* 增加最大宽度 */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.login-content {
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%; /* 使用100%宽度以适应父容器 */
+    position: relative;
+    text-align: center;
+    background-color: #f9f9f9; /* 更柔和背景色 */
+	background-image: url('images/login-logo.jpg'); ;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* 增加阴影效果 */
+}
+
+.login-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+.login-content label {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left; /* 左对齐标 */
+    width: 80%;
+    margin: 10px auto; /* 居中 */
+}
+
+.login-content input {
+    padding: 10px;
+    font-size: 16px;
+    width: 80%;
+    margin: 5px auto 15px auto; /* 增加上下边距 */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login-content button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    width: auto; /* 设置宽度为自动 */
+    margin-top: 10px;
+}
+
+.login-content button:hover {
+    background-color: #555;
+}
+
+.login-note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.daily-quote {
+    margin-top: 1px;
+    padding: 10px;
+    background-color: rgba(240, 240, 240, 0.5); /* 设置背景透明度为50% */
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    width: 90%; /* 使用百分比宽度 */
+    max-width: 600px; /* 设置最大宽度以防止过宽 */
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+    margin-left: auto; /* 自动左边距 */
+    margin-right: auto; /* 自动右边距 */
+}
+.arrowbox1 {
+    position: relative;
+    display: inline-block;
+    margin: 1.5em 0;
+    padding: 10px 5px; /* 减小内边距 */
+    min-width: 120px;
+    max-width: 100%;
+    color: #555;
+    font-size: 16px;
+    background: rgba(224, 242, 255, 0.5); /* 设置背景透明度为50% */
+}
+
+.arrowbox1:before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -15px;
+    border: 15px solid transparent;
+    border-top: 15px solid rgba(224, 242, 255, 0.5); /* 设置箭头背景透明度为50% */
+}
+
+.arrowbox1 p {
+    margin: 0;
+    padding: 0;
+}
+
+.shop-item img {
+    width: 100%; /* 使图片宽度自适应父容器 */
+    height: auto; /* 保持图片的纵横比 */
+    max-width: 150px; /* 设置最大宽度以防止过大 */
+    border-radius: 10px; /* 可选：为图片添加圆角 */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* 可选：为图片添加阴影 */
+}
+
+.shop-modal .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    z-index: 1001; /* 确保按钮在最上层 */
+}
+
+.shop-modal .close-button:hover {
+    background-color: #555;
+}
+
+#taskName {
+    margin-top: 35px; /* 增上方的边距 */
+    font-weight: bold;
+    font-size: 24px; /* 可选：调整字体大小 */
+    color: #333; /* 可选：设置字体颜色 */
+}
+
+.icon-label {
+    display: block;
+    font-size: 14px; /* 设置小字字体大小 */
+    color: #352d2d; /* 设置字体颜色 */
+    text-align: center; /* 居中对齐 */
+    margin-top: 2px; /* 增加与图标之间的间距 */
+}
+
+.settings-content .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s;
+    z-index: 1001; /* 确保按钮在最上层 */
+}
+
+.settings-content .close-button:hover {
+    background-color: #555;
+}
+
+.pet-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.pet-status h3 {
+    margin-bottom: 10px; /* 增加下方间距 */
+}
+
+.pet-status p,
+.pet-status button {
+    margin: 3px 0;
+}
+
+.pet-image {
+    max-width: 100%;
+    height: auto;
+}
+
+#randomChat {
+    margin-top: 5px;
+}
+
+#petStatusSection h2 {
+    display: none; /* 隐藏标题 */
+}
+
+.select-pet-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.select-pet-content {
+
+   
+   /* transform: translate(-50%, -50%); */
+
+  
+
+
+	width: 300px; /* 设置固定宽度 */
+	padding: 20px; /* 增加内边距 */
+	border-radius: 10px; /* 添加圆角 */
+    text-align: center;
+	background-image: url('images/select-bg-image.jpeg'); /* 设置背景图片 */
+	background-size: cover; /* 使背景图片覆盖整个窗口 */
+	background-position: center; /* 居中显示背景图片 */
+	background-repeat: no-repeat; /* 防止背景图片重复 */
+}
+/* 开屏画面样式 */
+
+#splashScreen {
+    position: fixed; /* 确保开屏画面固定在页面顶部 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff; /* 开屏背景色 */
+	background-image: url('images/splash-logo.png'); /* 设置背景图片 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* 确保开屏画面在页面的最顶层 */
+    opacity: 1;
+    transition: opacity 0.5s ease; /* 0.5秒的淡出过渡效果 */
+}
+
+#splashScreen img {
+    width: 150px; /* 图标大小 */
+    height: auto;
+}
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    z-index: 1000; /* 确保模态框位于最前面 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* 半透明背景 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    text-align: center;
+    color: white;
+}
+
+.level-up-gif {
+    width: 300px;
+    height: auto;
+    margin-bottom: 20px;
+}

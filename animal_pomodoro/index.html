@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物番茄钟</title>
+    <link rel="stylesheet" href="styles.css?v=1.1">
+</head>
+<body>
+	 <div id="splashScreen">
+	           
+	    </div>
+    <!-- 设置按钮 -->
+    <button class="settings-button" id="settingsButton" onclick="toggleSettings()" style="display:none;">
+        <img src="images/settings-icon.png" alt="设置">
+    </button>
+
+    <!-- 设置窗口 -->
+    <div class="settings-modal" id="settingsModal" style="display:none;">
+        <div class="settings-content">
+            <button class="close-button" onclick="toggleSettings()">取消</button>
+            <h2>设置</h2>
+            <div class="settings-item">
+                <label for="wallpaperInput">更换壁纸:</label>
+                <input type="file" id="wallpaperInput" accept="image/*" onchange="changeWallpaper(event)">
+            </div>
+            <div class="settings-item">
+                <label for="usernameInput">自定义用户名:</label>
+                <input type="text" id="usernameInput" placeholder="输入用户名">
+                <button onclick="saveUsername()">保存用户名</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 开始界面 -->
+    <div class="start-screen" id="startScreen">
+    <!--    <img class="openup" src="images/openup.gif" alt="nihao~" > -->
+        <div style="position:absolute;z-index:2;top:35px"> <h1>欢迎来到宠物番茄钟~</h1></div>
+        <div style="position:absolute;z-index:2;bottom:35px;">
+            <button onclick="enterApp();showSection('pomodoroSection')">以游客身份进入</button> 
+        </div>
+    </div>
+
+    <!-- 主应 -->
+    <div class="container" id="appContainer" style="display:none;">
+        <!-- 番茄钟部分 -->
+        <div class="section" id="pomodoroSection">
+            <h2 id="taskName">当前任务</h2>
+            <div class="circle-container">
+                <canvas id="timerCanvas" width="200" height="200"></canvas>
+                <div id="imageContainer">
+                    <img id="rotatingImage" src="images/image1.jpg" alt="轮换图片" onclick="showBubble()">
+                    <div id="bubble" class="bubble" style="display:none;">你好</div>
+                </div>
+            </div>
+            <button onclick="startTimer()">
+                <img src="images/start-icon.png" alt="开始">
+            </button>
+            <button onclick="pauseTimer()">
+                <img src="images/pause-icon.png" alt="暂停">
+            </button>
+            <button onclick="resetTimer()">
+                <img src="images/reset-icon.png" alt="重置">
+            </button>
+            <!-- 显示剩余时间 -->
+            <div id="timeDisplay" class="timer">25:00</div>
+
+            <!-- 新增每日一言方框 -->
+            <div id="dailyQuote" class="daily-quote">
+                <p>每日一言: <span id="quoteText">今天是美丽的一天！</span></p>
+            </div>
+        </div>
+
+        <!-- 任务列表部分 -->
+        <div class="section" id="taskListSection" style="display:none;">
+            <h2>任务列表</h2>
+            <!-- 添加任务按钮 -->
+            <div class="add-task-button">
+                <button onclick="toggleTaskModal()">
+                    <img src="images/add-task-icon.png" alt="添加任务">
+                </button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+        </div>
+
+        <!-- 任务窗口 -->
+        <div class="task-modal" id="taskModal" style="display:none;">
+            <div class="task-content">
+                <button class="close-button" onclick="toggleTaskModal()">关闭</button>
+                <h2>添加新任务</h2>
+                <label for="taskInput">任务名称:</label>
+                <input type="text" id="taskInput" placeholder="输入任务名称">
+                <label for="taskTimeInput">任务时长（分钟）:</label>
+                <input type="number" id="taskTimeInput" placeholder="输任务时长" min="1">
+                <button onclick="addTask()">添加任务</button>
+            </div>
+        </div>
+
+        <!-- 宠物状态部分 -->
+        <div class="section" id="petStatusSection" style="display:none;">
+            <div class="pet-status">
+                <h3>宠物：<span id="petsnow">黑恶黑</span></h3> <!-- 移动到顶部 -->
+                <p>等级: <span id="petLevel">1</span></p>
+                <p>经验值: <span id="petExp">0</span> / 100</p>
+                <button onclick="upgradePet()">
+                    <img src="images/upgrade-icon.png" alt="升级宠物">
+                </button>
+
+                <button onclick="changePet()">
+                    <img src="images/change-pet-icon.png" alt="更换宠物"> 
+                </button>
+
+                <!-- 宠物聊天框 -->
+                <div id="randomChat" class="arrowbox1">
+                    <p><span id="chatstext">今天过的怎么样啊？</span></p>
+                </div>
+                <div class="pet-image" id="petImage">
+                    <img src="images/pets.gif" alt="" width="235" height="235" />
+                </div>
+            </div>
+        </div>
+
+        <!-- 用户信息部分 -->
+        <div class="section" id="userInfoSection" style="display:none;">
+            <h2>用户信息</h2>
+            <img id="userAvatar" src="images/default-avatar.jpg" alt="用户头像" onclick="changeAvatar()" class="avatar">
+            <p id="username">用户名: 默认用户</p>
+            <p>金币: <span id="coins">0</span></p>
+            <p>累计专注时间: <span id="totalFocusTime">0</span> 分钟</p>
+
+            <!-- 商城按钮 -->
+            <button onclick="toggleShop()">
+                <img src="images/shop-icon.png" alt="商城">
+                <span class="icon-label">商城</span> <!-- 添加小字标注 -->
+            </button>
+   
+        </div>
+
+        <!-- 商城窗口 -->
+        <div class="shop-modal" id="shopModal" style="display:none;">
+            <div class="shop-content">
+                <button class="close-button" onclick="toggleShop()">关闭</button>
+                <h2>商城</h2>
+                <div class="shop-items">
+                    <!-- 宠物1 -->
+                    <div class="shop-item">
+                        <img src="images/pets-2.gif" alt="罗小汪">
+                        <div class="shop-info">
+                            <span>罗小汪 - 20金币</span>
+                            <button id="purchasePet1" onclick="purchasePet('罗小汪', 20)">邀请作为伙伴</button>
+                        </div>
+                    </div>
+                    <!-- 宠物2 -->
+                    <div class="shop-item">
+                        <img src="images/pets-3.gif" alt="麻薯懒">
+                        <div class="shop-info">
+                            <span>麻薯懒 - 25金币</span>
+                            <button id="purchasePet2" onclick="purchasePet('麻薯懒', 25)">邀请作为伙伴</button>
+                        </div>
+                    </div>
+                    <!-- 宠物3 -->
+                    <div class="shop-item">
+                        <img src="images/pets-4.gif" alt="喵喵喵">
+                        <div class="shop-info">
+                            <span>喵喵喵 - 30金币</span>
+                            <button id="purchasePet3" onclick="purchasePet('喵喵喵', 30)">邀请作为伙伴</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 底部导航栏 -->
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <button onclick="showSection('pomodoroSection')">
+            <img src="images/pomodoro-icon.png" alt="番茄钟">
+        </button>
+        <button onclick="showSection('taskListSection')">
+            <img src="images/tasklist-icon.png" alt="任务列表">
+        </button>
+        <button onclick="showSection('petStatusSection')">
+            <img src="images/petstatus-icon.png" alt="宠物状态">
+        </button>
+        <button onclick="showSection('userInfoSection')">
+            <img src="images/userinfo-icon.png" alt="用信息">
+        </button>
+    </div>
+
+    <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+
+    <!-- 登录模态框 -->
+    <div class="login-modal" id="loginModal" style="display:none;">
+        <div class="login-content">
+            <h2>登录</h2>
+            <label for="username">用户名:</label>
+            <input type="text" id="loginUsername" placeholder="输入用户名">
+            <label for="password">密码:</label>
+            <input type="password" id="loginPassword" placeholder="输入密码">
+            <button onclick="login()">注册或登录</button>
+            <p class="login-note">未注册用户登录时将使用用户名与密码自动注册</p>
+        </div>
+    </div>
+	<!-- 升级成功模态框 -->
+	<div id="levelUpModal" class="modal" style="display: none;">
+	    <div class="modal-content">
+			<img src="images/level-up-logo.png" alt="恭喜升级" class="level-up-gif">
+	        <img src="images/level-up.gif" alt="恭喜升级" class="level-up-gif">
+	        <h2>恭喜升级！</h2>
+	    </div>
+	</div>
+
+</body>
+</html>
